@@ -1,0 +1,32 @@
+Implement metadata-driven cross-workspace pipeline triggering in Fabric. A source pipeline will read target pipeline metadata from a JSON configuration file using a Lookup activity and iterate through the configured targets using ForEach activity. Environment-specific configuration will be resolved through the Fabric Variable Library.
+
+ADO Estimate: 5 Story Points
+Task	EstimateDefine JSON metadata schema and orchestration contract	2 hrs
+Configure Fabric Variable Library for ENV / FILE_NAME	1 hr
+Implement Lookup-based JSON configuration loading	2 hrs
+Implement ForEach metadata-driven target processing	2 hrs
+Implement cross-workspace pipeline invocation	3 hrs
+Add validation, error handling, logging, and disabled-target handling	3 hrs
+DEV functional testing with multiple target pipelines	2 hrs
+QA/PROD deployment validation and documentation	2 hrs
+Total	17 hrs
+Recommended ADO Breakdown
+
+Story Points: 5
+ Engineering Estimate: ~17 hours / 2–3 working days
+
+Implementation Tasks
+
+Define cross-workspace pipeline metadata schema – 2h
+Configure environment variables and config resolution – 1h
+Implement metadata Lookup and ForEach orchestration – 4h
+Implement Fabric cross-workspace pipeline trigger – 3h
+Implement validation, failure handling, and observability – 3h
+Test DEV/QA/PROD configuration and multi-target execution – 3h
+Document Platform usage contract and configuration example – 1h
+Assumptions
+Fabric authentication/connection mechanism already exists.
+Required cross-workspace permissions can be granted without additional security engineering.
+CI/CD for Fabric artifacts and Variable Library already exists.
+Initial scope is sequential/parallel triggering, not dependency graphs or DAG-style orchestration.
+Target pipeline parameters can be represented directly in the JSON metadata.
