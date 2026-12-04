@@ -1,0 +1,15 @@
+{
+  "pipelines": [
+    {
+      "enabled": true,
+      "workspaceName": "Distribution-PartnerPerfMgmt-PRD",
+      "workspaceId": "d019d245-d88a-4b93-a278-e5d2de9eff01",
+      "pipelineName": "dfa_pln_dpr_001_agency_perf_dp_scheduled",
+      "pipelineId": "0f34e7c4-15a9-4965-87ac-e89266c3f24a",
+      "parameters": {
+        "Feed_Name": "ppm_agency_perf_dp",
+        "Product_Name": "ppm_agency_perf_dp"
+      }
+    }
+  ]
+}
