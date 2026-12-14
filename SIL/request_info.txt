@@ -1,3 +1,11 @@
+| Option | How it works | Pros | Cons | Recommendation |
+| --- | --- | --- | --- | --- |
+| 1. Platform-owned Activator template + short form | Domains fill a simple form (workspace ID + pipeline ID they want triggered). Platform (or a small automation) creates the Activator rule for them in their workspace. | Domains only say “yes, trigger me”. Platform owns the correct event filter. Still no producer knowledge of consumers. | Platform must maintain a light onboarding process. | Best balance |
+| 2. Central Activator in a shared workspace | One Activator (owned by platform) listens for SIL Daily success and invokes the domain pipelines (via Invoke Pipeline or Web activity). Domains only register once. | Domains do almost nothing. Single place to monitor. | Slightly more like the original push model. Platform now owns the consumer list. | Good if you want maximum simplicity |
+| 3. Guided self-service + template | Platform publishes a ready-made Activator template + 1-page “how to subscribe” with the exact SIL Job Event details pre-filled. Domains just clone and point it at their pipeline. | Low ongoing platform effort. | Still requires domains to do something correctly. | Acceptable if domains are willing to follow a short checklist |
+| 4. Fall back to original push model | Platform owns the JSON list and the orchestrator. Domains just own their pipelines. | Simplest operationally. Easiest to support. | VP’s “no knowledge from producer” requirement is not met. | Use only if the VP accepts the trade-off for operational reality |
+
+
 Implement metadata-driven cross-workspace pipeline triggering in Fabric. A source pipeline will read target pipeline metadata from a JSON configuration file using a Lookup activity and iterate through the configured targets using ForEach activity. Environment-specific configuration will be resolved through the Fabric Variable Library.
 
 ADO Estimate: 5 Story Points
