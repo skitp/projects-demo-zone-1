@@ -1,15 +1,15 @@
-DEBUG [2026-12-22 16:00:04,854] [expectations] perform_expectations:419 - DQ filter for rule DP_TXN_794 (raw=df.filter(F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key unspecifiedframe$()) <= 1)))): F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key ) <= 1
-DQ filter for rule DP_TXN_794 (raw=df.filter(F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key unspecifiedframe$()) <= 1)))): F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key ) <= 1
-ERROR [2026-12-22 16:00:04,932] [transform.dim_body_part] start_transform:553 - Transform failed for claims_transaction.dim_body_part: 
-[PARSE_SYNTAX_ERROR] Syntax error at or near end of input.(line 1, pos 64)
+DEBUG [2026-12-22 19:23:46,254] [expectations] perform_expectations:440 - DQ filter for rule DP_TXN_773 (raw=df.filter(F.expr("(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN): (dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
+DQ filter for rule DP_TXN_773 (raw=df.filter(F.expr("(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN): (dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
+ERROR [2026-12-22 19:23:46,282] [transform.fact_claim_adjustor_log] start_transform:553 - Transform failed for claims_transaction.fact_claim_adjustor_log: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '('.(line 1, pos 48)
 
 == SQL ==
-F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key ) <= 1
-----------------------------------------------------------------^^^
+(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
+------------------------------------------------^^^
 Traceback (most recent call last):
-  File "/nfs4/pyenv-8491921d-f20c-4eb3-8138-4ca44dd869d5/lib/python3.11/site-packages/spark_engine/transform/transform.py", line 511, in start_transform
+  File "/nfs4/pyenv-e5028281-a1e0-4946-a966-f405748ffa5b/lib/python3.11/site-packages/spark_engine/transform/transform.py", line 511, in start_transform
     dq.perform_expectations(self.key_columns)
-  File "/nfs4/pyenv-8491921d-f20c-4eb3-8138-4ca44dd869d5/lib/python3.11/site-packages/spark_engine/data_quality/data_quality.py", line 431, in perform_expectations
+  File "/nfs4/pyenv-e5028281-a1e0-4946-a966-f405748ffa5b/lib/python3.11/site-packages/spark_engine/data_quality/data_quality.py", line 452, in perform_expectations
     expr(expectation_filter),
     ^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 174, in wrapped
@@ -27,14 +27,40 @@ Traceback (most recent call last):
   File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
     raise converted from None
 pyspark.errors.exceptions.captured.ParseException: 
-[PARSE_SYNTAX_ERROR] Syntax error at or near end of input.(line 1, pos 64)
+[PARSE_SYNTAX_ERROR] Syntax error at or near '('.(line 1, pos 48)
 
 == SQL ==
-F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key ) <= 1
-----------------------------------------------------------------^^^
+(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
+------------------------------------------------^^^
 
-Transform failed for claims_transaction.dim_body_part: 
-[PARSE_SYNTAX_ERROR] Syntax error at or near end of input.(line 1, pos 64)
+Transform failed for claims_transaction.fact_claim_adjustor_log: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '('.(line 1, pos 48)
 
 == SQL ==
-F.expr(NOT (count(1) OVER (PARTITION BY body_part_bus_key ) <= 1
+(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
+------------------------------------------------^^^
+Traceback (most recent call last):
+  File "/nfs4/pyenv-e5028281-a1e0-4946-a966-f405748ffa5b/lib/python3.11/site-packages/spark_engine/transform/transform.py", line 511, in start_transform
+    dq.perform_expectations(self.key_columns)
+  File "/nfs4/pyenv-e5028281-a1e0-4946-a966-f405748ffa5b/lib/python3.11/site-packages/spark_engine/data_quality/data_quality.py", line 452, in perform_expectations
+    expr(expectation_filter),
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/utils.py", line 174, in wrapped
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/functions.py", line 5054, in expr
+    return _invoke_function("expr", str)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/sql/functions.py", line 97, in _invoke_function
+    return Column(jf(*args))
+                  ^^^^^^^^^
+  File "/home/trusted-service-user/cluster-env/trident_env/lib/python3.11/site-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "/opt/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.ParseException: 
+[PARSE_SYNTAX_ERROR] Syntax error at or near '('.(line 1, pos 48)
+
+== SQL ==
+(dq_claim_rep_insured_date_key IS NOT NULL) AND (NOT (CAST(dq_claim_rep_insured_date_key AS STRING) IN ('CAST('1' AS STRING'))))
